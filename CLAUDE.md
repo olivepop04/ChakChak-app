@@ -829,7 +829,8 @@ INSERT INTO admins (user_id) SELECT id FROM auth.users WHERE email = '이메일'
 `/api/keepalive` 를 부르고, 그 라우트가 `actions` 1행을 조회합니다.
 
 - Vercel 환경변수 **`CRON_SECRET`** 이 있어야 합니다. Vercel Cron 이 `Authorization: Bearer <값>` 으로 보내고, 라우트는 그 값만 받습니다. 없으면 500 을 냅니다.
-- 잘 도는지는 Vercel 프로젝트 **Settings → Cron Jobs** 에서 봅니다 (여기서 수동 실행도 됩니다).
+- 잘 도는지는 Vercel 프로젝트 사이드바 **Infrastructure → Schedules → Cron Jobs** 탭에서 봅니다 (Settings 가 아닙니다). 실행 기록은 `/api/keepalive` 옆 **View Logs**.
+- 바로 확인하려면 `curl.exe -s -H "Authorization: Bearer <CRON_SECRET>" https://<배포주소>/api/keepalive` — `{"ok":true,…}` 가 나오면 정상입니다.
 - GitHub Actions 예약 작업으로 하지 않은 이유 — 레포에 60일 동안 커밋이 없으면 GitHub 이 예약을 꺼 버립니다.
 
 ---
