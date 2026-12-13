@@ -825,6 +825,13 @@ INSERT INTO admins (user_id) SELECT id FROM auth.users WHERE email = '이메일'
 **무료 플랜은 1주일 동안 아무도 안 쓰면 일시정지됩니다.** 사이트에서 로그인·목록이 전부 안 되면
 대시보드에서 프로젝트를 열어 **Restore** 하세요. 데이터는 남아 있습니다.
 
+**그래서 Vercel Cron 이 하루 한 번 DB 를 깨웁니다** (2026-12-13). `vercel.json` 의 `crons` 가 매일 03:00 UTC(12:00 KST 무렵 — Hobby 는 그 한 시간 안 아무 때나)
+`/api/keepalive` 를 부르고, 그 라우트가 `actions` 1행을 조회합니다.
+
+- Vercel 환경변수 **`CRON_SECRET`** 이 있어야 합니다. Vercel Cron 이 `Authorization: Bearer <값>` 으로 보내고, 라우트는 그 값만 받습니다. 없으면 500 을 냅니다.
+- 잘 도는지는 Vercel 프로젝트 **Settings → Cron Jobs** 에서 봅니다 (여기서 수동 실행도 됩니다).
+- GitHub Actions 예약 작업으로 하지 않은 이유 — 레포에 60일 동안 커밋이 없으면 GitHub 이 예약을 꺼 버립니다.
+
 ---
 
 ## 보안
